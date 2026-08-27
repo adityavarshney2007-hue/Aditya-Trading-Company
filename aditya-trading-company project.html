@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Trading Company — Authorised ITC Distributor, Chandausi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7c1f2b;
+    --maroon-dark:#5c1620;
+    --mustard:#d9a441;
+    --mustard-light:#f0cd7f;
+    --paper:#f1e7d3;
+    --card:#fbf5e8;
+    --ink:#241c15;
+    --ink-soft:#5a4d3f;
+    --leaf:#33513a;
+    --line: rgba(36,28,21,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(124,31,43,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',cursive;
+    font-weight:700;
+    color:var(--maroon-dark);
+    margin:0;
+  }
+  .hindi{font-family:'Noto Sans Devanagari',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    font-weight:600;
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    background:var(--ink);
+    color:#f1e7d3;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+  }
+  .topbar .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:8px 24px;flex-wrap:wrap;gap:6px;
+  }
+  .topbar a{opacity:.9;}
+  .topbar a:hover{opacity:1;text-decoration:underline;}
+  .topbar .seg{display:flex;gap:18px;flex-wrap:wrap;}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:3px solid var(--maroon);
+    box-shadow:0 2px 0 var(--mustard);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{
+    width:46px;height:46px;border-radius:50%;
+    background:conic-gradient(from 180deg, var(--maroon), var(--mustard), var(--maroon));
+    display:flex;align-items:center;justify-content:center;
+    color:#fbf5e8;font-family:'Baloo 2';font-weight:800;font-size:17px;
+    flex:none;
+  }
+  .brand .name{line-height:1.15;}
+  .brand .name .en{font-family:'Baloo 2';font-weight:700;font-size:19px;color:var(--maroon-dark);}
+  .brand .name .tag{font-size:11.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;letter-spacing:.03em;}
+  nav.links{display:flex;gap:28px;font-weight:600;font-size:14.5px;}
+  nav.links a{position:relative;padding:4px 0;}
+  nav.links a:after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--mustard);transition:width .2s;}
+  nav.links a:hover:after{width:100%;}
+  .nav-cta{display:flex;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
+    border:2px solid transparent;cursor:pointer;transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--leaf);color:#fbf5e8;}
+  .btn-primary:hover{background:#294231;}
+  .btn-outline{background:transparent;border-color:var(--maroon);color:var(--maroon-dark);}
+  .btn-outline:hover{background:var(--maroon);color:#fbf5e8;}
+  .btn-mustard{background:var(--mustard);color:var(--ink);}
+  .btn-mustard:hover{background:var(--mustard-light);}
+  .menu-btn{display:none;background:none;border:none;font-size:26px;color:var(--maroon-dark);cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  .hero .hindi-line{font-size:44px;color:var(--maroon);margin-bottom:4px;}
+  .hero h1{font-size:44px;line-height:1.08;letter-spacing:.2px;}
+  .hero h1 span{color:var(--maroon);}
+  .hero p.lede{font-size:17px;color:var(--ink-soft);margin:18px 0 26px;max-width:46ch;line-height:1.6;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+  .hero-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap;}
+  .hero-stats .stat{padding-right:28px;margin-right:28px;border-right:1px solid var(--line);}
+  .hero-stats .stat:last-child{border-right:none;}
+  .hero-stats .num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:22px;color:var(--maroon-dark);}
+  .hero-stats .lbl{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+
+  .seal-wrap{position:relative;display:flex;justify-content:center;align-items:center;}
+  .seal{
+    width:300px;height:300px;border-radius:50%;
+    background:var(--card);
+    border:3px dashed var(--maroon);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;position:relative;
+    box-shadow: 0 12px 0 -4px rgba(124,31,43,0.08), 0 18px 34px rgba(36,28,21,0.18);
+  }
+  .seal .ring{
+    position:absolute;inset:14px;border-radius:50%;border:1.5px solid var(--mustard);
+  }
+  .seal .badge-top{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;
+    color:var(--maroon);text-transform:uppercase;margin-bottom:8px;
+  }
+  .seal .biglabel{font-family:'Baloo 2';font-weight:800;font-size:26px;color:var(--maroon-dark);line-height:1.15;}
+  .seal .sub{font-size:12.5px;color:var(--ink-soft);margin-top:8px;padding:0 30px;}
+  .seal .est{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--leaf);font-weight:600;}
+
+  /* ---------- marquee ---------- */
+  .marquee-band{
+    background:var(--maroon);
+    color:var(--mustard-light);
+    overflow:hidden;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+    padding:12px 0;
+  }
+  .marquee-track{
+    display:flex;gap:40px;white-space:nowrap;
+    animation:scroll 26s linear infinite;
+    width:max-content;
+    font-family:'Baloo 2';font-weight:600;font-size:16px;
+  }
+  .marquee-track span{display:flex;align-items:center;gap:40px;}
+  .marquee-track em{font-style:normal;color:#fbf5e8;opacity:.5;font-size:13px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;}}
+
+  /* ---------- section shell ---------- */
+  section{padding:74px 0;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:32px;margin-top:8px;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;line-height:1.6;font-size:15.5px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+  .about-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;position:relative;
+  }
+  .about-card:before{
+    content:"";position:absolute;top:12px;left:12px;right:-12px;bottom:-12px;
+    border:2px solid var(--mustard);border-radius:var(--radius);z-index:-1;
+  }
+  .prop-photo{
+    width:88px;height:88px;border-radius:50%;
+    background:linear-gradient(135deg,var(--maroon),var(--leaf));
+    color:#fbf5e8;font-family:'Baloo 2';font-weight:800;font-size:30px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .prop-name{font-family:'Baloo 2';font-size:20px;color:var(--maroon-dark);font-weight:700;}
+  .prop-role{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--leaf);letter-spacing:.05em;margin-top:2px;text-transform:uppercase;}
+  .prop-quote{margin-top:16px;font-size:15px;line-height:1.7;color:var(--ink-soft);}
+  .about-copy p{line-height:1.75;color:var(--ink-soft);font-size:15.5px;margin-bottom:16px;}
+  .about-copy .checks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
+  .about-copy .checks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .about-copy .checks li:before{content:"◆";color:var(--mustard);font-size:11px;margin-top:4px;}
+
+  /* ---------- products ---------- */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .prod-card{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);
+    transition:transform .2s ease, box-shadow .2s ease;
+    display:flex;flex-direction:column;
+  }
+  .prod-card:hover{transform:translateY(-5px);box-shadow:0 16px 28px rgba(36,28,21,0.14);}
+  .prod-img{height:150px;overflow:hidden;position:relative;background:#e8dcc2;}
+  .prod-img img{width:100%;height:100%;object-fit:cover;}
+  .prod-tag{
+    position:absolute;top:10px;left:10px;background:var(--maroon);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:4px 9px;border-radius:999px;letter-spacing:.05em;
+  }
+  .prod-body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;}
+  .prod-body h3{font-size:18px;margin-bottom:8px;}
+  .prod-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin:0 0 12px;flex:1;}
+  .brand-pills{display:flex;flex-wrap:wrap;gap:6px;}
+  .brand-pills span{
+    font-size:11.5px;font-weight:600;background:var(--mustard-light);color:var(--ink);
+    padding:4px 9px;border-radius:6px;
+  }
+  .note-18{font-size:11px;color:var(--ink-soft);margin-top:10px;font-style:italic;}
+
+  /* ---------- coverage ---------- */
+  .coverage{background:var(--maroon-dark);color:#fbf5e8;}
+  .coverage .section-head h2{color:#fbf5e8;}
+  .coverage .section-head p{color:#e6cfc7;}
+  .coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .route{
+    background:rgba(251,245,232,0.06);
+    border:1px solid rgba(251,245,232,0.18);
+    border-radius:var(--radius);padding:30px;
+  }
+  .route-line{display:flex;align-items:center;gap:0;margin:26px 0;position:relative;}
+  .route-line .dots{flex:1;border-top:2px dashed var(--mustard);position:relative;top:-1px;}
+  .stop{
+    display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:96px;
+  }
+  .stop .dot{width:14px;height:14px;border-radius:50%;background:var(--mustard);border:3px solid var(--maroon-dark);box-shadow:0 0 0 2px var(--mustard);}
+  .stop.hub .dot{background:#fbf5e8;width:18px;height:18px;}
+  .stop .lbl{font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+  .cov-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;}
+  .cov-list li{
+    display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.55;color:#f1e7d3;
+  }
+  .cov-list li .ic{
+    flex:none;width:34px;height:34px;border-radius:8px;background:var(--mustard);
+    color:var(--maroon-dark);display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;}
+  .form-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+  }
+  .form-card h3{font-size:20px;margin-bottom:6px;}
+  .form-card > p{color:var(--ink-soft);font-size:14px;margin:0 0 22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink);}
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;
+    font-family:'Work Sans';font-size:14.5px;background:#fff;color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--leaf);outline-offset:1px;border-color:var(--leaf);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-note{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+
+  .info-stack{display:grid;gap:16px;}
+  .info-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .info-card .ic{
+    flex:none;width:42px;height:42px;border-radius:10px;background:var(--maroon);color:#fbf5e8;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+  }
+  .info-card h4{margin:0 0 4px;font-family:'Baloo 2';font-size:16px;color:var(--maroon-dark);}
+  .info-card p, .info-card a{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.5;}
+  .info-card a:hover{color:var(--maroon);text-decoration:underline;}
+  .map-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);height:220px;}
+  .map-frame iframe{width:100%;height:100%;border:0;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#cfc3b0;padding:44px 0 24px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  footer h5{font-family:'Baloo 2';color:#fbf5e8;font-size:17px;margin:0 0 12px;}
+  footer p{font-size:13.5px;line-height:1.65;margin:0;color:#a99e8c;}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;}
+  footer a{font-size:13.5px;color:#cfc3b0;}
+  footer a:hover{color:var(--mustard);}
+  .foot-bottom{padding-top:18px;display:flex;justify-content:space-between;font-size:12.5px;color:#8b806f;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- floating whatsapp ---------- */
+  .fab{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    background:var(--leaf);color:#fbf5e8;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:27px;
+    box-shadow:0 10px 22px rgba(36,28,21,0.32);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 10px 22px rgba(36,28,21,0.32);}50%{box-shadow:0 10px 22px rgba(51,81,58,0.55);}}
+  @media (prefers-reduced-motion: reduce){.fab{animation:none;}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .seal-wrap{order:-1;}
+    .seal{width:220px;height:220px;}
+    .about-grid, .coverage-grid, .contact-grid{grid-template-columns:1fr;}
+    .prod-grid{grid-template-columns:1fr 1fr;}
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .foot-grid{grid-template-columns:1fr;}
+    .about-copy .checks{grid-template-columns:1fr;}
+  }
+  @media (max-width: 560px){
+    .hero h1{font-size:32px;}
+    .hero .hindi-line{font-size:34px;}
+    .prod-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .hero-stats .stat{padding-right:18px;margin-right:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="seg">
+      <a href="tel:+919058866662">📞 +91 90588 66662</a>
+      <a href="mailto:ravivarshney1980@gmail.com">✉ ravivarshney1980@gmail.com</a>
+    </div>
+    <div class="seg">
+      <span>Azad Road, In front of Gurudwara, Chandausi</span>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="nav wrap">
+    <a href="#top" class="brand">
+      <div class="mark">AT</div>
+      <div class="name">
+        <div class="en">Aditya Trading Company</div>
+        <div class="tag">AUTHORISED ITC DISTRIBUTOR</div>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#about">Proprietor</a>
+      <a href="#products">Products</a>
+      <a href="#coverage">Coverage Area</a>
+      <a href="#contact">Order / Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://wa.me/919058866662?text=Namaste%2C%20I%20would%20like%20to%20place%20an%20order%20with%20Aditya%20Trading%20Company." target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="hindi-line hindi">आदित्य ट्रेडिंग कंपनी</div>
+        <h1>Genuine ITC stock, <span>delivered</span> across Chandausi &amp; nearby villages.</h1>
+        <p class="lede">Run by proprietor <strong>Ravi Kumar Varshney</strong>, Aditya Trading Company is an authorised distributor of ITC Limited — supplying foods, personal care, tobacco and stationery to retailers across Chandausi and the surrounding rural markets of Sambhal district.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://wa.me/919058866662?text=Namaste%2C%20I%20am%20a%20retailer%20interested%20in%20ITC%20products.%20Please%20share%20details." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+919058866662">📞 Call Now</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">ITC</div><div class="lbl">Authorised Distributor</div></div>
+          <div class="stat"><div class="num">4+</div><div class="lbl">Product Categories</div></div>
+          <div class="stat"><div class="num">Chandausi</div><div class="lbl">+ Nearby Villages</div></div>
+        </div>
+      </div>
+      <div class="seal-wrap">
+        <div class="seal">
+          <div class="ring"></div>
+          <div class="badge-top">✦ ITC Limited ✦</div>
+          <div class="biglabel">Authorised<br>Distributor</div>
+          <div class="sub">Foods · Personal Care · Tobacco · Stationery &amp; Snacks</div>
+          <div class="est">PROP. RAVI KUMAR VARSHNEY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <span>Aashirvaad <em>●</em> Sunfeast <em>●</em> Bingo <em>●</em> Bingo Mad Angles <em>●</em> Fiama <em>●</em> Vivel <em>●</em> Savlon <em>●</em> Classmate <em>●</em> Yippee <em>●</em> Sunrise</span>
+      <span>Aashirvaad <em>●</em> Sunfeast <em>●</em> Bingo <em>●</em> Bingo Mad Angles <em>●</em> Fiama <em>●</em> Vivel <em>●</em> Savlon <em>●</em> Classmate <em>●</em> Yippee <em>●</em> Sunrise</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-card">
+        <div class="prop-photo">RKV</div>
+        <div class="prop-name">Ravi Kumar Varshney</div>
+        <div class="prop-role">Proprietor, Aditya Trading Company</div>
+        <p class="prop-quote">"Retailers across Chandausi trust us to keep their shelves stocked with genuine ITC products, delivered on time — from the town market to the smaller villages nearby."</p>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Who we are</div>
+        <h2>Your local link to ITC.</h2>
+        <p>Aditya Trading Company works as an authorised distribution partner for ITC Limited, supplying retailers, kirana stores and shopkeepers across Chandausi town and the rural markets around it. Every order is sourced directly through ITC's distribution network, so shopkeepers get genuine stock, correct billing, and consistent supply — not grey-market goods.</p>
+        <p>Whether you run a shop on the main market road or a store in a nearby village, Aditya Trading Company handles the ordering, delivery and restocking so you can focus on your customers.</p>
+        <ul class="checks">
+          <li>100% genuine ITC stock</li>
+          <li>Doorstep delivery to shops</li>
+          <li>Bulk &amp; retailer pricing</li>
+          <li>Village &amp; rural coverage</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we supply</div>
+        <h2>ITC product categories we distribute</h2>
+        <p>Aditya Trading Company stocks products across ITC's major FMCG categories — restock any of these lines through us, with reliable delivery to your shop.</p>
+      </div>
+      <div class="prod-grid">
+
+        <div class="prod-card">
+          <div class="prod-img" style="background:linear-gradient(135deg,#d9a441,#7c1f2b);display:flex;align-items:center;justify-content:center;">
+            <span class="prod-tag">Foods</span>
+            <span style="font-size:52px;">🌾</span>
+          </div>
+          <div class="prod-body">
+            <h3>Foods</h3>
+            <p>Staples, biscuits, noodles and ready-to-eat items for daily household demand.</p>
+            <div class="brand-pills"><span>Aashirvaad</span><span>Sunfeast</span><span>Yippee</span><span>Sunrise</span></div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img" style="background:linear-gradient(135deg,#c98a1f,#7c1f2b);display:flex;align-items:center;justify-content:center;">
+            <span class="prod-tag">Snacks</span>
+            <span style="font-size:52px;">🥔</span>
+          </div>
+          <div class="prod-body">
+            <h3>Snacks</h3>
+            <p>Fast-moving namkeen and chips lines — strong impulse-purchase sellers for any counter.</p>
+            <div class="brand-pills"><span>Bingo</span><span>Mad Angles</span><span>Bingo Tedhe Medhe</span></div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img" style="background:linear-gradient(135deg,#33513a,#d9a441);display:flex;align-items:center;justify-content:center;">
+            <span class="prod-tag">Personal Care</span>
+            <span style="font-size:52px;">🧴</span>
+          </div>
+          <div class="prod-body">
+            <h3>Personal Care</h3>
+            <p>Soaps, shampoos, skincare and hygiene essentials trusted by households.</p>
+            <div class="brand-pills"><span>Fiama</span><span>Vivel</span><span>Savlon</span><span>Engage</span></div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img" style="background:linear-gradient(135deg,#5c1620,#241c15);display:flex;align-items:center;justify-content:center;">
+            <span class="prod-tag">Tobacco</span>
+            <span style="font-size:52px;">🚬</span>
+          </div>
+          <div class="prod-body">
+            <h3>Cigarettes &amp; Tobacco</h3>
+            <p>Regular supply of ITC cigarette brands for licensed retail outlets.</p>
+            <div class="brand-pills"><span>Gold Flake</span><span>Wills</span><span>Classic</span></div>
+            <div class="note-18">Sold strictly to licensed retailers, 18+ only, as per applicable law.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section id="coverage" class="coverage">
+    <div class="wrap coverage-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--mustard-light);">Delivery coverage</div>
+        <h2>Chandausi town &amp; the villages around it.</h2>
+        <p style="color:#e6cfc7;margin-top:12px;line-height:1.65;">Sambhal district, Uttar Pradesh — from the Chandausi market to the rural belt nearby, we plan regular delivery rounds so shopkeepers never run out of stock.</p>
+        <ul class="cov-list" style="margin-top:26px;">
+          <li><span class="ic">1</span> Retailers place orders by call or WhatsApp</li>
+          <li><span class="ic">2</span> Stock is packed and billed the same day</li>
+          <li><span class="ic">3</span> Delivered on our regular route — town &amp; nearby villages</li>
+        </ul>
+      </div>
+      <div class="route">
+        <div class="eyebrow" style="color:var(--mustard-light);">Sample delivery route</div>
+        <div class="route-line">
+          <div class="stop hub"><div class="dot"></div><div class="lbl">CHANDAUSI<br>(Godown)</div></div>
+          <div class="dots"></div>
+          <div class="stop"><div class="dot"></div><div class="lbl">MARKET<br>ROAD</div></div>
+          <div class="dots"></div>
+          <div class="stop"><div class="dot"></div><div class="lbl">NEARBY<br>VILLAGE 1</div></div>
+          <div class="dots"></div>
+          <div class="stop"><div class="dot"></div><div class="lbl">NEARBY<br>VILLAGE 2</div></div>
+        </div>
+        <p style="font-size:12.5px;color:#e6cfc7;margin-top:22px;">Don't see your village on our route? Call or WhatsApp us — we're regularly adding new stops as demand grows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Place an order</div>
+        <h2>Get in touch</h2>
+        <p>Fill the form to send your order details straight to our WhatsApp, or reach us directly using the details alongside.</p>
+      </div>
+      <div class="contact-grid">
+
+        <div class="form-card">
+          <h3>Retailer order form</h3>
+          <p>Submitting opens WhatsApp with your details pre-filled — just hit send.</p>
+          <form id="orderForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="shopName">Shop name</label>
+                <input type="text" id="shopName" required placeholder="e.g. Sharma General Store">
+              </div>
+              <div class="field">
+                <label for="ownerName">Your name</label>
+                <input type="text" id="ownerName" required placeholder="Your name">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="village">Village / area</label>
+                <input type="text" id="village" required placeholder="e.g. Chandausi Market">
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" required placeholder="10-digit mobile number">
+              </div>
+            </div>
+            <div class="field">
+              <label for="category">Products needed</label>
+              <select id="category">
+                <option>Foods (Aashirvaad, Sunfeast, Yippee)</option>
+                <option>Snacks (Bingo, Mad Angles)</option>
+                <option>Personal Care (Fiama, Vivel, Savlon)</option>
+                <option>Cigarettes &amp; Tobacco</option>
+                <option>Mixed order</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Order details</label>
+              <textarea id="message" rows="4" placeholder="List items and quantities needed"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">💬 Send Order via WhatsApp</button>
+            <div class="form-note">You'll be redirected to WhatsApp to review and send your message to Aditya Trading Company.</div>
+          </form>
+        </div>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <div class="ic">📞</div>
+            <div><h4>Call</h4><a href="tel:+919058866662">+91 90588 66662</a></div>
+          </div>
+          <div class="info-card">
+            <div class="ic">💬</div>
+            <div><h4>WhatsApp</h4><a href="https://wa.me/919058866662" target="_blank" rel="noopener">+91 90588 66662</a></div>
+          </div>
+          <div class="info-card">
+            <div class="ic">✉</div>
+            <div><h4>Email</h4><a href="mailto:ravivarshney1980@gmail.com">ravivarshney1980@gmail.com</a></div>
+          </div>
+          <div class="info-card">
+            <div class="ic">📍</div>
+            <div><h4>Shop address</h4><p>Azad Road, In front of Gurudwara,<br>Chandausi, Sambhal District, Uttar Pradesh</p></div>
+          </div>
+          <div class="map-frame">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Azad+Road+Gurudwara+Chandausi&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h5>Aditya Trading Company</h5>
+      <p>Authorised ITC Limited distributor serving Chandausi town and nearby rural areas of Sambhal district, Uttar Pradesh. Proprietor: Ravi Kumar Varshney.</p>
+    </div>
+    <div>
+      <h5>Quick links</h5>
+      <ul>
+        <li><a href="#about">Proprietor</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#coverage">Coverage Area</a></li>
+        <li><a href="#contact">Order / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919058866662">+91 90588 66662</a></li>
+        <li><a href="mailto:ravivarshney1980@gmail.com">ravivarshney1980@gmail.com</a></li>
+        <li><a href="#contact">Azad Road, Chandausi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> Aditya Trading Company. All rights reserved.</span>
+    <span>Independent authorised distributor of ITC Limited — not an official ITC website.</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/919058866662?text=Namaste%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var shop = document.getElementById('shopName').value.trim();
+    var owner = document.getElementById('ownerName').value.trim();
+    var village = document.getElementById('village').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var category = document.getElementById('category').value;
+    var message = document.getElementById('message').value.trim();
+
+    var text = "Namaste, I would like to place an order.%0A" +
+      "Shop: " + encodeURIComponent(shop) + "%0A" +
+      "Name: " + encodeURIComponent(owner) + "%0A" +
+      "Village/Area: " + encodeURIComponent(village) + "%0A" +
+      "Phone: " + encodeURIComponent(phone) + "%0A" +
+      "Category: " + encodeURIComponent(category) +
+      (message ? ("%0ADetails: " + encodeURIComponent(message)) : "");
+
+    window.open("https://wa.me/919058866662?text=" + text, "_blank");
+  });
+</script>
+
+</body>
+</html>
